@@ -23,7 +23,7 @@ O fluxo segue a arquitetura de referência do trabalho:
 ```
 Usuário → Streamlit (chat)
         → Guardrail de entrada (R5): mascara CPF, cartão, telefone e e-mail
-        → RAG (R3): busca as 2 seções de política mais relevantes (TF-IDF + cosseno)
+        → RAG (R3): busca as 3 seções de política mais relevantes (TF-IDF + cosseno)
         → Orquestração (R2): monta o prompt v1/v2/v3 com <politicas> e <pergunta_cliente>
         → LLM: Google Gemini (fallback automático entre modelos + retry)
         → Guardrail de saída (R5): bloqueia vazamento do prompt e mascara dados pessoais

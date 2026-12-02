@@ -85,7 +85,8 @@ def similaridade_cosseno(v1: dict, v2: dict) -> float:
     den2 = math.sqrt(sum(val ** 2 for val in v2.values()))
     return num / (den1 * den2) if den1 and den2 else 0.0
 
-def buscar_contexto(pergunta: str, top_k: int = 2) -> str:
+def buscar_contexto(pergunta: str, top_k: int = 3) -> str:
+    # top_k=3: com 2, a busca lexical deixava de fora a seção certa em CT-04 e CT-11 (sinônimos como "parou de funcionar" x "defeito")
     tokens_q = tokenizar(pergunta)
     tf_q = Counter(tokens_q)
     vec_q = {t: (f / max(len(tokens_q), 1)) * IDF_INDEX.get(t, 1.0) for t, f in tf_q.items()}
