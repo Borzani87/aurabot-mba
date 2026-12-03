@@ -225,7 +225,7 @@ def chamar_gemini(api_key: str, prompt: str, modelo_preferido: str = "gemini-3.5
 # ==============================================================================
 ESTILO = """
 <style>
-.aura-title {font-size: 2.2rem; font-weight: 800; line-height: 1.15; margin: 0 0 .25rem 0;}
+.aura-title {font-size: 2.6rem !important; font-weight: 800 !important; line-height: 1.15 !important; margin: 0 0 .35rem 0 !important; color: #0F2A3D;}
 .aura-sub {opacity: .75; font-size: 1.02rem; margin: 0 0 .5rem 0;}
 .aura-badges {display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem;}
 .aura-badge {font-size: .75rem; font-weight: 600; padding: .15rem .65rem; border-radius: 999px;
@@ -236,7 +236,7 @@ border-radius: 10px; padding: .65rem .9rem; font-size: .9rem; margin: 0 0 1rem 0
 """
 
 CABECALHO = """
-<p class="aura-title">🤖 AuraBot</p>
+<div class="aura-title">🤖 AuraBot</div>
 <p class="aura-sub">Assistente de pós-venda da TechStore Brasil: trocas, devoluções, garantia, entregas e privacidade.</p>
 <div class="aura-badges">
 <span class="aura-badge">RAG com fontes</span>

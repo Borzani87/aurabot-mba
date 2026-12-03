@@ -40,7 +40,7 @@ Avaliação offline (R4): casos_de_teste.jsonl → v1, v2, v3 → LLM-as-judge c
 | Guardrail de saída | `checar_saida` |
 | Prompts v1, v2, v3 | `montar_prompt` (documentados em [PROMPTS.md](PROMPTS.md)) |
 | Chamada ao modelo | `chamar_gemini` |
-| Avaliação | aba "Avaliação Automatizada", `carregar_casos`, `RUBRICA_JUIZ` |
+| Avaliação | aba "Avaliação (LLM-as-a-Judge · R4)", `carregar_casos`, `RUBRICA_JUIZ` |
 
 ## R3 · Personalização: por que RAG
 
@@ -113,7 +113,9 @@ Se não houver `.env`, dá para colar a chave na barra lateral.
 
 ### Avaliação
 
-Na aba **Avaliação Automatizada**, clique em *Executar Avaliação Comparativa*. A execução leva alguns minutos: são 22 casos × 3 versões, mais o juiz.
+Na aba **Avaliação (LLM-as-a-Judge · R4)**, clique em *Executar Avaliação Comparativa*. A execução leva de 10 a 15 minutos: são 22 casos × 3 versões, mais o juiz.
+
+**Resultado mais recente (rodada 3):** v1 4,68 · v2 4,59 · **v3 4,95**. Detalhes e análise de erros em [PROMPTS.md](PROMPTS.md).
 
 ## Limitações
 
@@ -121,7 +123,7 @@ Na aba **Avaliação Automatizada**, clique em *Executar Avaliação Comparativa
 - A base de conhecimento é pequena (5 seções) e fica no código. Em produção, viria de arquivos ou de um CMS, com chunking real.
 - TF-IDF é lexical: sinônimos ("estorno" × "reembolso") podem recuperar a seção errada. Embeddings resolveriam isso.
 - Os guardrails usam regex: pegam padrões brasileiros comuns, mas não todo dado pessoal possível.
-- Depende de API externa (cota e latência). Por isso há fallback entre modelos e um vídeo de demo como plano B.
+- Depende de API externa (cota e latência). Por isso há fallback entre modelos e novas tentativas quando a cota estoura.
 
 ## Uso de IA e fontes
 
